@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Transfer Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-money-bill-transfer"></i>
+                <span>MoneyTransfer Pro</span>
+            </div>
+            <div class="exchange-rate">
+                <span>Current Rate: 1$ = {{ 655 }} CFA</span>
+            </div>
+        </header>
+
+        <!-- Main Card -->
+        <div class="card">
+            <div class="card-header">
+                <h1><i class="fas fa-calculator"></i> Transfer Calculator</h1>
+                <p>Send money to your family with lowest fees</p>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="amount">
+                        <i class="fas fa-dollar-sign"></i> Amount to Send ($)
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="number" id="amount" placeholder="Enter amount in USD" min="0" step="0.01">
+                        <i class="fas fa-money-bill-wave input-icon"></i>
+                    </div>
+                </div>
+
+                <button id="calculate-btn" class="btn btn-primary">
+                    <i class="fas fa-calculator"></i> Calculate Transfer
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-section hidden">
+                <div class="results-header">
+                    <h3><i class="fas fa-receipt"></i> Transfer Summary</h3>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-label">
+                            <i class="fas fa-percentage"></i> Sending Fees (2%)
+                        </div>
+                        <div class="result-value" id="fee-amount">$0.00</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">
+                            <i class="fas fa-money-bill"></i> Total Amount + Fees
+                        </div>
+                        <div class="result-value" id="total-amount">$0.00</div>
+                    </div>
+                    
+                    <div class="result-item highlight">
+                        <div class="result-label">
+                            <i class="fas fa-gift"></i> Family Receives
+                        </div>
+                        <div class="result-value" id="receiving-amount">0 CFA</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="proceed-btn" class="btn btn-success">
+                        <i class="fas fa-check-circle"></i> Proceed with Payment
+                    </button>
+                    <button id="cancel-btn" class="btn btn-outline">
+                        <i class="fas fa-times-circle"></i> Cancel Transfer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Calculating your transfer...</p>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure</h3>
+                <p>Bank-level security for all transfers</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-bolt"></i>
+                <h3>Fast</h3>
+                <p>Instant transfers to your family</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-percentage"></i>
+                <h3>Low Fees</h3>
+                <p>Only 2% transfer fees</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
